@@ -3,7 +3,7 @@
 ## Team Member 1
 
 - Name: Prof. Dr. Kiran Madhale
-- PRN: Jaruri Nahi !
+- PRN: Jaruri Nahi, Kyuki Yeh Maalik Hai !
 - Role: Guidance, Evaluator.
 
 ## Team Member 2
