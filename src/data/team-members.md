@@ -10,7 +10,7 @@
 
 - Name: Soham Patel
 - PRN: 265100087
-- Role: Member
+- Role: Web/Simulation Developer.
 
 ## Team Member 3
 
