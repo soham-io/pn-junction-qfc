@@ -55,8 +55,8 @@ export default function App() {
             className="flex items-center gap-2.5 text-left whitespace-nowrap shrink-0 group focus:outline-none"
           >
             <img
-              src="/assets/aistudio/PN_Junction_Simulator_Emblem_f87ef047.png"
-              alt="PN Junction Lab Logo"
+              src="/assets/aistudio/walchand_college_logo_white.png"
+              alt="Walchand College of Engineering logo"
               className="h-10 w-auto object-contain shrink-0"
             />
             <span className="font-display text-lg font-bold tracking-tight text-white group-hover:text-cyan-300 transition-colors">

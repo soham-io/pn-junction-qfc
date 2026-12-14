@@ -60,8 +60,8 @@ export const SimulatorPage: React.FC<SimulatorPageProps> = ({
       <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4 pb-4 border-b border-slate-800/80">
         <div className="flex items-center gap-4">
           <img
-            src="/assets/aistudio/PN_Junction_Simulator_Emblem_f87ef047.png"
-            alt="Walchand College of Engineering Sangli — PN Junction Simulator Emblem"
+            src="/assets/aistudio/walchand_college_logo_white.png"
+            alt="Walchand College of Engineering logo"
             className="w-16 h-16 sm:w-20 sm:h-20 object-contain shrink-0"
           />
           <div>
