@@ -1,13 +1,21 @@
 import React from 'react';
 import { motion } from 'motion/react';
+import teamMembersMarkdown from '../data/team-members.md?raw';
 
 export interface TeamMember {
-  id: string;
-  slotFolder: string;
+  number: number;
+  photoSlot: string;
   name: string;
   prn: string;
   role: string;
 }
+
+const PHOTO_SLOT_BY_MEMBER: Record<number, string> = {
+  1: 'professor',
+  2: 'member-1',
+  3: 'member-2',
+  4: 'member-3',
+};
 
 // Automatically resolves any image dropped into /src/assets/team/<slot>/
 const slotAssets = import.meta.glob('/src/assets/team/**/*.{png,jpg,jpeg,webp,svg}', {
@@ -28,36 +36,58 @@ function resolveSlotImage(slotFolder: string): string | null {
   return svgMatch ? svgMatch[1] : null;
 }
 
-const TEAM_MEMBERS: TeamMember[] = [
-  {
-    id: 'professor',
-    slotFolder: 'professor',
-    name: 'Prof. Dr. Kiran Madhale',
-    prn: 'Jaruri Nahi !',
-    role: 'Guidance, Evaluator.',
-  },
-  {
-    id: 'member-1',
-    slotFolder: 'member-1',
-    name: 'Soham Patel',
-    prn: '265100087',
-    role: 'Member',
-  },
-  {
-    id: 'member-2',
-    slotFolder: 'member-2',
-    name: 'Aditya Kajjewad',
-    prn: '265100090',
-    role: 'Member',
-  },
-  {
-    id: 'member-3',
-    slotFolder: 'member-3',
-    name: 'Shreyash Kadam',
-    prn: '265100085',
-    role: 'Member',
-  },
-];
+function parseTeamMembers(markdown: string): TeamMember[] {
+  const headings = [...markdown.matchAll(/^## Team Member (\d+)[ \t]*$/gm)];
+  if (headings.length === 0) {
+    console.error('No team member sections found in src/data/team-members.md.');
+    return [];
+  }
+
+  const seenNumbers = new Set<number>();
+  const members: TeamMember[] = [];
+
+  headings.forEach((heading, index) => {
+    const number = Number(heading[1]);
+    const photoSlot = PHOTO_SLOT_BY_MEMBER[number];
+    if (!Number.isSafeInteger(number) || !photoSlot || seenNumbers.has(number)) {
+      console.error(`Ignoring unsupported or duplicate team member section: ${heading[0]}.`);
+      return;
+    }
+    seenNumbers.add(number);
+
+    const start = (heading.index ?? 0) + heading[0].length;
+    const end = headings[index + 1]?.index ?? markdown.length;
+    const section = markdown.slice(start, end);
+    const fields = new Map<string, string>();
+    let hasMalformedField = false;
+
+    for (const line of section.split(/\r?\n/)) {
+      const fieldMatch = line.match(/^[ \t]*-[ \t]+(Name|PRN|Role):[ \t]*(.*?)[ \t]*$/);
+      if (!fieldMatch) continue;
+
+      const [, field, value] = fieldMatch;
+      if (!value.trim() || fields.has(field)) {
+        hasMalformedField = true;
+        break;
+      }
+      fields.set(field, value.trim());
+    }
+
+    const name = fields.get('Name');
+    const prn = fields.get('PRN');
+    const role = fields.get('Role');
+    if (hasMalformedField || !name || !prn || !role) {
+      console.error(`Ignoring incomplete or malformed section: ${heading[0]}.`);
+      return;
+    }
+
+    members.push({ number, photoSlot, name, prn, role });
+  });
+
+  return members;
+}
+
+const TEAM_MEMBERS = parseTeamMembers(teamMembersMarkdown);
 
 export const TeamPage: React.FC = () => {
   const groupPhotoSrc = resolveSlotImage('group-photo');
@@ -94,11 +124,11 @@ export const TeamPage: React.FC = () => {
 
       {/* Static Display-Only Profile Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {TEAM_MEMBERS.map((member, index) => {
-          const portraitSrc = resolveSlotImage(member.slotFolder);
+        {TEAM_MEMBERS.map((member) => {
+          const portraitSrc = resolveSlotImage(member.photoSlot);
           return (
             <div
-              key={member.id}
+              key={member.number}
               className="rounded-xl bg-[#0b1222] border border-slate-800 overflow-hidden flex flex-col justify-between"
             >
               {/* Display-Only Member Photograph (Slot: /src/assets/team/<slotFolder>/) */}
@@ -111,7 +141,7 @@ export const TeamPage: React.FC = () => {
               {/* Display-Only Member Details */}
               <div className="p-5 space-y-2 flex-1 flex flex-col justify-between">
                 <div className="space-y-1.5">
-                  <div className="text-xs font-mono text-slate-500">Team Member {index + 1}</div>
+                  <div className="text-xs font-mono text-slate-500">Team Member {member.number}</div>
                   <h2 className="font-display text-lg font-semibold text-white truncate">{member.name}</h2>
                   <div className="text-xs font-mono text-cyan-300 tabular-nums">PRN: {member.prn}</div>
                   <p className="text-sm text-slate-300">{member.role}</p>
