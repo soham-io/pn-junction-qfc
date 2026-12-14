@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" fill="#060913" />
+  <rect x="24" y="24" width="752" height="452" rx="16" fill="#0B1222" stroke="#1E293B" stroke-width="2" />
+  <circle cx="310" cy="215" r="42" stroke="#334155" stroke-width="4" fill="#0F172A" />
+  <circle cx="400" cy="195" r="48" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="4" fill="#0F172A" />
+  <circle cx="490" cy="215" r="42" stroke="#334155" stroke-width="4" fill="#0F172A" />
+  <path d="M235 335C235 294 268 265 310 265C335 265 357 275 370 292" stroke="#334155" stroke-width="4" stroke-linecap="round" />
+  <path d="M320 350C320 302 355 268 400 268C445 268 480 302 480 350" stroke="#22D3EE" stroke-opacity="0.55" stroke-width="4" stroke-linecap="round" />
+  <path d="M430 292C443 275 465 265 490 265C532 265 565 294 565 335" stroke="#334155" stroke-width="4" stroke-linecap="round" />
+  <text x="400" y="405" text-anchor="middle" fill="#64748B" font-family="monospace" font-size="18">
+    Walchand College of Engineering, Sangli
+  </text>
+</svg>
