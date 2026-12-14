@@ -1,0 +1,8 @@
+{
+  "name": "PN Junction Lab",
+  "description": "Interactive 3D PN Junction Diode Simulator with Real-Time I-V Characteristics, Semiconductor Physics Guide, and Discovery Timeline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
